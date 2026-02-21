@@ -1,0 +1,31 @@
+{
+    "name": "Cyber Dog NFT",
+    "description": "A legendary cyber dog from SpeedRunEthereum Challenge 0. This vaporwave-styled NFT represents the fusion of blockchain technology and digital art.",
+    "image": "ipfs://REPLACE_WITH_IMAGE_CID",
+    "attributes": [
+        {
+            "trait_type": "Type",
+            "value": "Cyber Dog"
+        },
+        {
+            "trait_type": "Theme",
+            "value": "Neon Vaporwave"
+        },
+        {
+            "trait_type": "Rarity",
+            "value": "Legendary"
+        },
+        {
+            "trait_type": "Network",
+            "value": "Sepolia"
+        },
+        {
+            "trait_type": "Challenge",
+            "value": "SpeedRunEthereum #0"
+        },
+        {
+            "trait_type": "Style",
+            "value": "Voxel Art"
+        }
+    ]
+}

@@ -26,7 +26,12 @@ function getRemappings() {
 }
 
 const config: HardhatUserConfig = {
-  solidity: "0.8.17",
+  solidity: {
+    version: "0.8.24",
+    settings: {
+      evmVersion: "paris",
+    },
+  },
   defaultNetwork: "localhost",
   namedAccounts: {
     deployer: {

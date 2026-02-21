@@ -9,7 +9,7 @@ import {
 } from "@rainbow-me/rainbowkit/wallets";
 import { configureChains } from "wagmi";
 import * as chains from "wagmi/chains";
-import { alchemyProvider } from "wagmi/providers/alchemy";
+import { jsonRpcProvider } from "wagmi/providers/jsonRpc";
 import { publicProvider } from "wagmi/providers/public";
 import scaffoldConfig from "~~/scaffold.config";
 import { burnerWalletConfig } from "~~/services/web3/wagmi-burner/burnerWalletConfig";
@@ -28,8 +28,13 @@ const enabledChains =
 export const appChains = configureChains(
   enabledChains,
   [
-    alchemyProvider({
-      apiKey: scaffoldConfig.alchemyApiKey,
+    jsonRpcProvider({
+      rpc: chain => {
+        if (chain.id === scaffoldConfig.targetNetwork.id) {
+          return { http: `https://eth-sepolia.g.alchemy.com/v2/${scaffoldConfig.alchemyApiKey}` };
+        }
+        return null;
+      },
       priority: 0,
     }),
     publicProvider({ priority: 1 }),
